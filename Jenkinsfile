@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = "localhost:5000"
+        REGISTRY = "localhost:5001"
         IMAGE_NAME = "sush-app"
         PYTHON_EXE = 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
         DOCKER_EXE = 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
@@ -17,7 +17,6 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                // Ensure app.py exits after testing; if it starts a server, this step will hang forever
                 bat "\"${PYTHON_EXE}\" app.py"
             }
         }
