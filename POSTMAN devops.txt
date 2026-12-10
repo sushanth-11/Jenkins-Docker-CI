@@ -1,0 +1,38 @@
+1. POST: create a post
+POST http://localhost:4000/posts
+Body:
+{ "title": "DevOps Lab Exam", "body": "Testing POST via Docker", "userId": 1}
+Tests:
+pm.test("Status 201", () => pm.response.to.have.status(201));pm.test("Check Title", () => pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+
+2. GET: all posts
+GET http://localhost:4000/posts
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+
+3. GET: one post by id
+GET http://localhost:4000/posts/2
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));pm.test("Check Title", () => pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+
+4. PUT: update the post
+PUT http://localhost:4000/posts/2
+Body:
+{ "title": "Updated Local Post", "body": "Updated via PUT", "userId": 1}
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));pm.test("Check Update", () => pm.expect(pm.response.json().title).to.eql("Updated Local Post"));
+
+
+5. DELETE: remove the post
+DELETE http://localhost:4000/posts/2
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+
+6. GET after delete: negative test
+GET http://localhost:4000/posts/2
+Tests:
+pm.test("Status 404", () => pm.response.to.have.status(404));
